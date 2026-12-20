@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("sinema-bileti-sistemi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+29e98915df212d86d6d567f6e66854ad0a957986")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4d3fca40169e2e9a24d1b15ec49a1c1c5535d25e")]
 [assembly: System.Reflection.AssemblyProductAttribute("sinema-bileti-sistemi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("sinema-bileti-sistemi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
