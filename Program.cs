@@ -33,7 +33,7 @@ namespace SinemaBiletiSistemi
                 switch (secim)
                 {
                     case "1":
-                        Console.WriteLine("Bilet satış modülü yakında eklenecek.");
+                        BiletSatisiYap();
                         break;
                     case "2":
                         Console.WriteLine("Bilet arama modülü yakında eklenecek.");
@@ -53,6 +53,66 @@ namespace SinemaBiletiSistemi
                         break;
                 }
             }
+        }
+
+        // Bilet satışını gerçekleştiren metot
+        static void BiletSatisiYap()
+        {
+            if (satilanBiletSayisi >= MAKSIMUM_BILET)
+            {
+                Console.WriteLine("Maksimum bilet kapasitesine ulaşıldı!");
+                return;
+            }
+
+            Console.Write("İzleyici Adı Soyadı: ");
+            string ad = Console.ReadLine();
+
+            int yas;
+            while (true)
+            {
+                Console.Write("İzleyici Yaşı: ");
+                if (int.TryParse(Console.ReadLine(), out yas) && yas > 0 && yas < 120)
+                    break;
+                Console.WriteLine("Geçerli bir yaş giriniz (1-119).");
+            }
+
+            Console.Write("Salon Kodu (Örn: S1, S2, S3): ");
+            string salon = Console.ReadLine().ToUpper();
+
+            Console.Write("Seans sabah 11.30 öncesi mi? (E/H): ");
+            string sabahMi = Console.ReadLine().ToUpper();
+            bool sabahSeansi = (sabahMi == "E");
+
+            double odenecekTutar = IndirimliFiyatHesapla(yas, sabahSeansi);
+
+            izleyiciAdlari[satilanBiletSayisi] = ad;
+            salonKodlari[satilanBiletSayisi] = salon;
+            biletTutarlari[satilanBiletSayisi] = odenecekTutar;
+            satilanBiletSayisi++;
+
+            Console.WriteLine($"Bilet satıldı! Ödenecek Tutar: {odenecekTutar:F2} TL");
+        }
+
+        // Yaş ve sabah seansına göre ardışık indirim hesaplayan metot
+        static double IndirimliFiyatHesapla(int yas, bool sabahSeansi)
+        {
+            double fiyat = TAM_BILET_FIYATI;
+
+            if (yas < 12)
+            {
+                fiyat *= 0.50; // %50 çocuk indirimi
+            }
+            else if (yas > 60)
+            {
+                fiyat *= 0.75; // %25 60+ yaş indirimi
+            }
+
+            if (sabahSeansi)
+            {
+                fiyat *= 0.80; // %20 sabah seansı indirimi (ardışık uygulanır)
+            }
+
+            return fiyat;
         }
     }
 }
