@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace SinemaBiletiSistemi
 {
@@ -36,10 +36,10 @@ namespace SinemaBiletiSistemi
                         BiletSatisiYap();
                         break;
                     case "2":
-                        Console.WriteLine("Bilet arama modülü yakında eklenecek.");
+                        BiletAra();
                         break;
                     case "3":
-                        Console.WriteLine("Salon hasılat modülü yakında eklenecek.");
+                        SalonHasilatDokumu();
                         break;
                     case "4":
                         Console.WriteLine("Recursive hasılat modülü yakında eklenecek.");
@@ -113,6 +113,65 @@ namespace SinemaBiletiSistemi
             }
 
             return fiyat;
+        }
+
+        // String metotları ile izleyici adına göre bilet arama
+        static void BiletAra()
+        {
+            if (satilanBiletSayisi == 0)
+            {
+                Console.WriteLine("Henüz satılmış bilet bulunmuyor.");
+                return;
+            }
+
+            Console.Write("Aranacak izleyici adını giriniz: ");
+            string aranan = Console.ReadLine().Trim().ToLower();
+            bool bulundu = false;
+
+            Console.WriteLine("\n--- Arama Sonuçları ---");
+            for (int i = 0; i < satilanBiletSayisi; i++)
+            {
+                if (izleyiciAdlari[i].ToLower().Contains(aranan))
+                {
+                    Console.WriteLine($"Bilet #{i + 1} | İzleyici: {izleyiciAdlari[i]} | Salon: {salonKodlari[i]} | Tutar: {biletTutarlari[i]:F2} TL");
+                    bulundu = true;
+                }
+            }
+
+            if (!bulundu)
+            {
+                Console.WriteLine("Bu isimle eşleşen bilet bulunamadı.");
+            }
+        }
+
+        // Foreach döngüsü ile salon bazlı hasılat dökümü
+        static void SalonHasilatDokumu()
+        {
+            if (satilanBiletSayisi == 0)
+            {
+                Console.WriteLine("Henüz satılmış bilet bulunmuyor.");
+                return;
+            }
+
+            string[] salonlar = { "S1", "S2", "S3" };
+            Console.WriteLine("\n--- Salon Bazlı Hasılat Dökümü ---");
+
+            foreach (string salon in salonlar)
+            {
+                double salonToplami = 0;
+                int salonBiletAdedi = 0;
+
+                for (int i = 0; i < satilanBiletSayisi; i++)
+                {
+                    if (salonKodlari[i] == salon)
+                    {
+                        salonToplami += biletTutarlari[i];
+                        salonBiletAdedi++;
+                    }
+                }
+
+                Console.WriteLine($"Salon {salon} -> Satılan Bilet: {salonBiletAdedi} | Toplam Hasılat: {salonToplami:F2} TL");
+            }
         }
     }
 }
