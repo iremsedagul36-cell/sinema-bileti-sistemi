@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 namespace SinemaBiletiSistemi
 {
@@ -36,7 +36,7 @@ namespace SinemaBiletiSistemi
                         BiletSatisiYap();
                         break;
                     case "2":
-                        Console.WriteLine("Bilet arama modülü yakında eklenecek.");
+                        BiletAra();
                         break;
                     case "3":
                         Console.WriteLine("Salon hasılat modülü yakında eklenecek.");
@@ -113,6 +113,35 @@ namespace SinemaBiletiSistemi
             }
 
             return fiyat;
+        }
+
+        // String metotları ile izleyici adına göre bilet arama
+        static void BiletAra()
+        {
+            if (satilanBiletSayisi == 0)
+            {
+                Console.WriteLine("Henüz satılmış bilet bulunmuyor.");
+                return;
+            }
+
+            Console.Write("Aranacak izleyici adını giriniz: ");
+            string aranan = Console.ReadLine().Trim().ToLower();
+            bool bulundu = false;
+
+            Console.WriteLine("\n--- Arama Sonuçları ---");
+            for (int i = 0; i < satilanBiletSayisi; i++)
+            {
+                if (izleyiciAdlari[i].ToLower().Contains(aranan))
+                {
+                    Console.WriteLine($"Bilet #{i + 1} | İzleyici: {izleyiciAdlari[i]} | Salon: {salonKodlari[i]} | Tutar: {biletTutarlari[i]:F2} TL");
+                    bulundu = true;
+                }
+            }
+
+            if (!bulundu)
+            {
+                Console.WriteLine("Bu isimle eşleşen bilet bulunamadı.");
+            }
         }
     }
 }
